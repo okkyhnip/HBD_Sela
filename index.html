@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun, Sela</title>
+  <meta name="description" content="Halaman ucapan ulang tahun interaktif untuk Sela.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Shrikhand&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="cover" id="cover">
+    <div class="envelope">💌</div>
+    <h2>Ada kado buat Sela</h2>
+    <p>Aku punya sesuatu spesial buat kamu ❤️</p>
+    <button id="open">Buka kadonya</button>
+  </div>
+
+  <button class="music-button" id="mus">🎵 Putar lagu</button>
+
+  <main>
+    <section class="page">
+      <span class="eyebrow">A SPECIAL DAY FOR YOU</span>
+      <h1>Selamat ulang tahun,<br><span>Sela Andriani</span></h1>
+      <p class="date" id="count">3 Januari 2027</p>
+      <div class="cake" id="cake">
+        <div class="candles">
+          <i class="candle"></i><i class="candle"></i><i class="candle"></i>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+      </div>
+      <div class="age" id="age">22</div>
+      <p class="muted">Semoga hari ini penuh kebahagiaan ✨</p>
+      <button class="primary" id="blow">Tiup lilinnya 🕯️</button>
+    </section>
+
+    <section class="page">
+      <span class="eyebrow">LET'S PLAY</span>
+      <h2>Game 1: tangkap 15 hati</h2>
+      <p id="score" aria-live="polite">0 dari 15 hati. Ketuk hatinya!</p>
+      <div class="arena">
+        <button id="heart" aria-label="Tangkap hati">💖</button>
+      </div>
+      <p class="muted">Tangkap semua hati yang muncul, ya!</p>
+    </section>
+
+    <section class="page">
+      <span class="eyebrow">MEMORY GAME</span>
+      <h2>Game 2: cocokkan kartu</h2>
+      <p id="pairs" aria-live="polite">Temukan 6 pasangan ikon yang sama.</p>
+      <div class="cards" id="cards"></div>
+      <p class="muted">Buka dua kartu dan cari pasangan yang sama.</p>
+    </section>
+
+    <section class="page game-page">
+      <span class="eyebrow">MINI QUIZ</span>
+      <h2>Game 3: seberapa kenal kamu?</h2>
+      <p id="quizProgress" aria-live="polite">Jawab 5 tebak-tebakan kecil ini, ya!</p>
+      <div class="quiz-box" id="quizBox">
+        <div class="game-icon">🧠✨</div>
+        <h3 id="quizQuestion">Siap menguji ingatan?</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      </div>
+      <p class="muted">Tenang, ini bukan ujian. Yang penting seru-seruan! 💗</p>
+    </section>
+
+    <section class="page game-page">
+      <span class="eyebrow">WORD CHALLENGE</span>
+      <h2>Game 4: susun kata cinta</h2>
+      <p id="wordProgress" aria-live="polite">Susun huruf acak menjadi kata yang benar.</p>
+      <div class="word-box">
+        <div class="game-icon" id="wordIcon">💌</div>
+        <div class="scrambled-word" id="scrambledWord">A Y G N A S</div>
+        <input id="wordAnswer" type="text" autocomplete="off" placeholder="Tulis jawabanmu...">
+        <button class="primary" id="checkWord" type="button">Periksa jawaban</button>
+        <p class="quiz-feedback" id="wordFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="page">
+      <span class="eyebrow">JUST FOR YOU</span>
+      <h2>Surat rahasia</h2>
+      <p id="lock">🔒 Selesaikan semua game untuk membukanya.</p>
+      <div class="letter" id="letter" hidden>
+        <p>Sela sayang,</p>
+        <p>Selamat ulang tahun yang ke-22. Terima kasih sudah jadi tempat pulang, teman cerita, dan alasan aku sering
+          senyum sendiri.</p>
+        <p>Semoga di umur baru ini kamu selalu sehat, rezekimu lancar, dan semua yang kamu perjuangkan tercapai satu per
+          satu. Aku mau terus ada di sampingmu, di hari yang baik maupun yang berat.</p>
+        <p>Dengan sayang,<br>aku ❤️</p>
+      </div>
+    </section>
+
+    <section class="page memories-page">
+      <span class="eyebrow">OUR LITTLE MEMORIES</span>
+      <h2>Semua momen spesial kita 📸</h2>
+      <p class="muted">Scroll pelan-pelan, ya. Ada banyak kenangan yang ingin aku simpan bareng kamu.</p>
+      <div class="memory-section">
+        <h3>Si cantik yang ulang tahun 💗</h3>
+        <div class="gallery" id="sela"></div>
+      </div>
+      <div class="memory-section">
+        <h3>Momen kita berdua ❤️</h3>
+        <div class="gallery" id="kita"></div>
+      </div>
+      <div class="memory-section video-memory-section">
+        <h3>Video buat kamu 🎬</h3>
+        <div id="video"></div>
+      </div>
+      <p class="memory-ending">Setiap foto punya cerita, dan setiap cerita jadi lebih indah karena ada kamu. ❤️</p>
+    </section>
+
+    <div class="navigation">
+      <p id="step" aria-live="polite"></p>
+      <button class="primary" id="next">Lanjut</button>
+    </div>
+  </main>
+
+  <script>
+    // GANTI NAMA FILE DI BAGIAN INI JIKA NAMA FOTO/VIDEO/MUSIK BERBEDA
+    const FOTO_SELA = ['sela1.jpg', 'sela2.jpg', 'sela3.jpg'];
+    const FOTO_KITA = ['fotbar1.webp', 'fotbar2.jpg', 'fotbar3.jpg'];
+    const VIDEO = 'video.mp4';
+    const LAGU = 'lagu.mp3';
+
+    const $ = id => document.getElementById(id);
+
+    // GALERI FOTO
+    function gallery(id, list, label) {
+      list.forEach((src, i) => {
+        const figure = document.createElement('figure');
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${label} ${i + 1}`;
+        img.loading = 'lazy';
+        img.onerror = () => {
+          img.replaceWith(Object.assign(document.createElement('div'), {
+            className: 'photo-placeholder',
+            textContent: '📷 Foto belum ditemukan'
+          }));
+        };
+        const caption = document.createElement('figcaption');
+        caption.textContent = `${label} ${i + 1}`;
+        figure.append(img, caption);
+        $(id).append(figure);
+      });
+    }
+    gallery('sela', FOTO_SELA, 'Sela');
+    gallery('kita', FOTO_KITA, 'Momen');
+
+    // VIDEO: SELALU TANPA SUARA ASLI (MUSIK WEBSITE TETAP TERPISAH)
+    $('video').innerHTML = `
+      <div class="video-showcase" id="videoFrame">
+        <div class="video-topline">
+          <span class="video-live-dot"></span>
+          <span>FOR YOU, SELA</span>
+          <span class="video-no-audio">🔇 AUDIO VIDEO DIMATIKAN</span>
+        </div>
+        <div class="video-screen">
+          <video id="birthdayVideo" playsinline loop muted preload="metadata">
+            <source src="${VIDEO}" type="video/mp4">
+            Browser kamu tidak mendukung video.
+          </video>
+          <div class="video-vignette"></div>
+          <button class="video-play" id="videoPlay" type="button" aria-label="Putar video">▶</button>
+          <div class="video-screen-label">
+            <span class="video-kicker">A LITTLE MOMENT</span>
+            <strong>Made with love</strong>
+            <span> khusus untuk Sela ♡</span>
+          </div>
+        </div>
+        <div class="video-controls">
+          <button class="video-control-button" id="videoToggle" type="button">▶ Putar video</button>
+          <span class="video-muted-label">🔇 Suara asli video nonaktif</span>
+        </div>
+        <div class="video-caption">
+          <div class="video-avatar">♡</div>
+          <div>
+            <strong>@selaandriani</strong>
+            <span>Yang ulang tahun paling cantik 🎂 #22tahun</span>
+          </div>
+          <span class="video-heart">♥</span>
+        </div>
+      </div>`;
+
+    // HITUNG MUNDUR / UCAPAN TANGGAL
+    const birthday = new Date(2027, 0, 3);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.ceil((birthday - today) / 86400000);
+    if (days > 0) $('count').textContent = `Menuju hari spesialmu: ${days} hari lagi`;
+    else if (days === 0) $('count').textContent = 'Hari ini hari spesialmu! Selamat ulang tahun ❤️';
+    else $('count').textContent = 'Selamat ulang tahun, Sela! ❤️';
+
+    // CONFETTI
+    function party() {
+      const icons = ['🎉', '💖', '✨', '🎈'];
+      for (let i = 0; i < 28; i++) {
+        const item = document.createElement('span');
+        item.className = 'confetti';
+        item.textContent = icons[i % icons.length];
+        item.style.left = `${Math.random() * 100}vw`;
+        item.style.animationDelay = `${Math.random() * 0.8}s`;
+        document.body.append(item);
+        setTimeout(() => item.remove(), 4200);
+      }
+    }
+
+    // TIUP LILIN
+    $('blow').addEventListener('click', () => {
+      $('cake').classList.add('blown');
+      $('age').textContent = '22';
+      $('blow').textContent = 'Yeay, selamat 22 tahun! ❤️';
+      party();
+    });
+
+    // STATUS GAME
+    const done = [false, false, false, false];
+    function win(gameIndex) {
+      if (done[gameIndex]) return;
+      done[gameIndex] = true;
+      party();
+      if (done.every(Boolean)) {
+        $('letter').hidden = false;
+        $('lock').textContent = '🔓 Terbuka! Ini surat spesial buat kamu.';
+      }
+      // Setelah satu game selesai, otomatis pindah ke halaman berikutnya.
+      $('next').disabled = true;
+      $('next').textContent = 'Berhasil! Sebentar ya…';
+      setTimeout(() => {
+        if (current < sections.length - 1) {
+          current++;
+          showSection();
+        }
+      }, 1100);
+      updateNavigation();
+    }
+
+    // GAME 1: TANGKAP 15 HATI
+    let score = 0;
+    let heartTimer = null;
+    const heart = $('heart');
+    function moveHeart() {
+      const arena = heart.parentElement;
+      const maxX = Math.max(0, arena.clientWidth - heart.offsetWidth);
+      const maxY = Math.max(0, arena.clientHeight - heart.offsetHeight);
+      heart.style.left = `${Math.random() * maxX}px`;
+      heart.style.top = `${Math.random() * maxY}px`;
+    }
+    heart.addEventListener('click', () => {
+      if (done[0]) return;
+      score++;
+      $('score').textContent = `${score} dari 15 hati`;
+      if (score >= 15) {
+        clearInterval(heartTimer);
+        $('score').textContent = 'Hebat! 15 hati berhasil kamu tangkap! ❤️';
+        heart.disabled = true;
+        win(0);
+        return;
+      }
+      moveHeart();
+      if (!heartTimer) heartTimer = setInterval(moveHeart, 1100);
+    });
+
+    // GAME 2: COCOKKAN 6 PASANG IKON
+    const faces = ['🎂', '🎁', '🌹', '🧸', '🍫', '💍'];
+    const deck = [...faces, ...faces].sort(() => Math.random() - 0.5);
+    let opened = [];
+    let matched = 0;
+    let locked = false;
+
+    deck.forEach((face, index) => {
+      const card = document.createElement('button');
+      card.className = 'memory-card';
+      card.type = 'button';
+      card.textContent = '?';
+      card.setAttribute('aria-label', `Kartu ${index + 1}, tertutup`);
+
+      card.addEventListener('click', () => {
+        if (locked || card.classList.contains('matched') || opened.includes(card)) return;
+
+        card.textContent = face;
+        card.classList.add('flipped');
+        card.setAttribute('aria-label', `Kartu berisi ${face}`);
+        opened.push(card);
+
+        if (opened.length !== 2) return;
+
+        const [first, second] = opened;
+        if (first.textContent === second.textContent) {
+          first.classList.add('matched');
+          second.classList.add('matched');
+          opened = [];
+          matched++;
+          $('pairs').textContent = `${matched} dari 6 pasangan ditemukan`;
+          if (matched === 6) {
+            $('pairs').textContent = 'Semua pasangan berhasil ditemukan! 🎉';
+            win(1);
+          }
+        } else {
+          locked = true;
+          setTimeout(() => {
+            first.textContent = '?';
+            second.textContent = '?';
+            first.classList.remove('flipped');
+            second.classList.remove('flipped');
+            first.setAttribute('aria-label', 'Kartu tertutup');
+            second.setAttribute('aria-label', 'Kartu tertutup');
+            opened = [];
+            locked = false;
+          }, 850);
+        }
+      });
+      $('cards').append(card);
+    });
+
+    // GAME 3: TEBAK-TEBAKAN MINI
+    const quizItems = [
+      { q: 'Kalau hari spesial Sela tiba, ucapan yang paling tepat adalah...', a: ['Selamat ulang tahun! 🎂', 'Selamat hari Senin', 'Selamat tidur'], correct: 0 },
+      { q: 'Umur Sela di halaman spesial ini adalah...', a: ['20 tahun', '22 tahun', '25 tahun'], correct: 1 },
+      { q: 'Apa yang biasanya bikin kenangan jadi berharga?', a: ['Harganya mahal', 'Harus selalu mewah', 'Orang dan ceritanya'], correct: 2 },
+      { q: 'Hadiah paling manis di halaman ini adalah...', a: ['Perhatian dan kasih sayang', 'Tumpukan PR', 'Alarm pagi'], correct: 0 },
+      { q: 'Setelah semua game selesai, apa yang terbuka?', a: ['Pintu bioskop', 'Surat rahasia', 'Toko kue'], correct: 1 }
+    ];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    function renderQuiz() {
+      const item = quizItems[quizIndex];
+      $('quizQuestion').textContent = item.q;
+      $('quizProgress').textContent = `Pertanyaan ${quizIndex + 1} dari ${quizItems.length}`;
+      $('quizFeedback').textContent = '';
+      $('quizOptions').innerHTML = '';
+      quizAnswered = false;
+      item.a.forEach((answer, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.textContent = answer;
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const correct = i === item.correct;
+          if (correct) {
+            quizScore++;
+            btn.classList.add('correct-answer');
+            $('quizFeedback').textContent = 'Betul! Kamu hebat! ✨';
+            party();
+          } else {
+            btn.classList.add('wrong-answer');
+            $('quizOptions').children[item.correct].classList.add('correct-answer');
+            $('quizFeedback').textContent = 'Hehe, belum tepat. Jawaban benarnya sudah ditandai 💗';
+          }
+          [...$('quizOptions').children].forEach(b => b.disabled = true);
+          const next = document.createElement('button');
+          next.className = 'primary quiz-next';
+          next.textContent = quizIndex === quizItems.length - 1 ? 'Lihat hasil' : 'Pertanyaan berikutnya';
+          next.addEventListener('click', () => {
+            quizIndex++;
+            if (quizIndex < quizItems.length) renderQuiz();
+            else {
+              $('quizQuestion').textContent = `Kamu dapat ${quizScore} dari ${quizItems.length}!`;
+              $('quizOptions').innerHTML = '<div class="quiz-result">🎉💖✨</div>';
+              $('quizFeedback').textContent = 'Makasih sudah ikut main! Game selesai.';
+              $('quizProgress').textContent = 'Tebak-tebakan selesai';
+              win(2);
+            }
+          });
+          $('quizOptions').append(next);
+        });
+        $('quizOptions').append(btn);
+      });
+    }
+    renderQuiz();
+
+    // GAME 4: SUSUN KATA
+    const wordRounds = [
+      { word: 'SAYANG', scrambled: 'A Y G N A S', icon: '💗' },
+      { word: 'SELAMAT', scrambled: 'A T L A M E S', icon: '🎉' },
+      { word: 'BAHAGIA', scrambled: 'A G A B I A H', icon: '🌷' }
+    ];
+    let wordIndex = 0;
+    function renderWord() {
+      const round = wordRounds[wordIndex];
+      $('scrambledWord').textContent = round.scrambled;
+      $('wordIcon').textContent = round.icon;
+      $('wordAnswer').value = '';
+      $('wordFeedback').textContent = '';
+      $('wordProgress').textContent = `Kata ${wordIndex + 1} dari ${wordRounds.length}`;
+    }
+    $('checkWord').addEventListener('click', () => {
+      const answer = $('wordAnswer').value.trim().toUpperCase().replace(/\s/g, '');
+      const round = wordRounds[wordIndex];
+      if (answer !== round.word) {
+        $('wordFeedback').textContent = 'Belum tepat, coba susun lagi ya! 💕';
+        $('wordAnswer').classList.remove('shake');
+        void $('wordAnswer').offsetWidth;
+        $('wordAnswer').classList.add('shake');
+        return;
+      }
+      if (wordIndex < wordRounds.length - 1) {
+        $('wordFeedback').textContent = 'Benar! Satu kata lagi! 🎊';
+        party();
+        wordIndex++;
+        setTimeout(renderWord, 850);
+      } else {
+        $('wordProgress').textContent = 'Semua kata berhasil disusun!';
+        $('scrambledWord').textContent = 'LOVE YOU ♡';
+        $('wordFeedback').textContent = 'Yeay! Kamu menyelesaikan tantangan kata! 💖';
+        $('checkWord').disabled = true;
+        $('wordAnswer').disabled = true;
+        party();
+        win(3);
+      }
+    });
+    $('wordAnswer').addEventListener('keydown', e => {
+      if (e.key === 'Enter') $('checkWord').click();
+    });
+
+    // MUSIK
+    const music = new Audio(LAGU);
+    music.loop = true;
+    function playMusic() {
+      music.play().catch(() => { });
+    }
+    $('mus').addEventListener('click', () => {
+      if (music.paused) playMusic();
+      else music.pause();
+    });
+    music.addEventListener('play', () => $('mus').textContent = '⏸️ Jeda lagu');
+    music.addEventListener('pause', () => $('mus').textContent = '🎵 Putar lagu');
+
+    // KONTROL VIDEO: PAKSA MUTE AGAR AUDIO ASLI TIDAK TERDENGAR
+    const birthdayVideo = $('birthdayVideo');
+    const videoToggle = $('videoToggle');
+    const videoPlay = $('videoPlay');
+
+    birthdayVideo.muted = true;
+    birthdayVideo.defaultMuted = true;
+    birthdayVideo.volume = 0;
+
+    function toggleBirthdayVideo() {
+      birthdayVideo.muted = true;
+      birthdayVideo.volume = 0;
+      if (birthdayVideo.paused) {
+        birthdayVideo.play().catch(() => {
+          videoToggle.textContent = '▶ Coba putar lagi';
+        });
+      } else {
+        birthdayVideo.pause();
+      }
+    }
+
+    videoToggle.addEventListener('click', toggleBirthdayVideo);
+    videoPlay.addEventListener('click', toggleBirthdayVideo);
+    birthdayVideo.addEventListener('play', () => {
+      videoToggle.textContent = 'Ⅱ Jeda video';
+      videoPlay.textContent = 'Ⅱ';
+      videoPlay.classList.add('is-playing');
+    });
+    birthdayVideo.addEventListener('pause', () => {
+      videoToggle.textContent = '▶ Putar video';
+      videoPlay.textContent = '▶';
+      videoPlay.classList.remove('is-playing');
+    });
+    birthdayVideo.addEventListener('ended', () => {
+      videoToggle.textContent = '▶ Putar video';
+      videoPlay.textContent = '▶';
+      videoPlay.classList.remove('is-playing');
+    });
+
+    // BUKA KADO
+    $('open').addEventListener('click', () => {
+      $('cover').classList.add('hide');
+      document.body.classList.add('opened');
+      playMusic();
+      party();
+    });
+
+    // NAVIGASI HALAMAN
+    const sections = [...document.querySelectorAll('main > section')];
+    let current = 0;
+
+    function updateNavigation() {
+      const gameIndex = current >= 1 && current <= 4 ? current - 1 : -1;
+      const blocked = gameIndex !== -1 && !done[gameIndex];
+      $('next').disabled = blocked;
+      $('next').textContent = blocked
+        ? 'Selesaikan gamenya dulu'
+        : current === sections.length - 1 ? 'Kamu sudah sampai di akhir ❤️' : 'Lanjut';
+      $('next').hidden = current === sections.length - 1;
+      $('step').textContent = `Langkah ${current + 1} dari ${sections.length}`;
+    }
+
+    function showSection() {
+      sections.forEach((section, index) => section.hidden = index !== current);
+      const video = $('birthdayVideo');
+      if (video) {
+        video.muted = true;
+        video.volume = 0;
+        if (current === sections.length - 1) {
+          video.play().catch(() => {
+            $('videoToggle').textContent = '▶ Putar video';
+          });
+        } else {
+          video.pause();
+        }
+      }
+      updateNavigation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $('next').addEventListener('click', () => {
+      if (current < sections.length - 1) {
+        current++;
+        showSection();
+      }
+    });
+
+    showSection();
+  </script>
+</body>
+
+</html>
